@@ -1,0 +1,130 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section id="home-section" class="hero">
+	<div class="home-slider owl-carousel">
+
+		<div class="slider-item js-fullheight">
+			<div class="overlay"></div>
+			<div class="container-fluid p-0">
+				<div class="row d-md-flex no-gutters slider-text align-items-center justify-content-end">
+					<img class="one-third order-md-last img-fluid" src="{% static 'images/bg_1.png' %}" alt="">
+					<div class="one-forth d-flex align-items-center ftco-animate">
+						<div class="text">
+							<span class="subheading">#New Arrival</span>
+							<h1 class="mb-4 mt-3">Shoes Collection 2019</h1>
+							<p class="mb-4">A small river named Duden flows by their place.</p>
+							<p><a href="{% url 'shop' %}" class="btn-custom">Discover Now</a></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="slider-item js-fullheight">
+			<div class="overlay"></div>
+			<div class="container-fluid p-0">
+				<div class="row d-md-flex no-gutters slider-text align-items-center justify-content-end">
+					<img class="one-third order-md-last img-fluid" src="{% static 'images/bg_2.png' %}" alt="">
+					<div class="one-forth d-flex align-items-center ftco-animate">
+						<div class="text">
+							<span class="subheading">#New Arrival</span>
+							<h1 class="mb-4 mt-3">Winter Collection</h1>
+							<p class="mb-4">A small river named Duden flows by their place.</p>
+							<p><a href="{% url 'shop' %}" class="btn-custom">Discover Now</a></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</section>
+
+<!-- SERVICES -->
+<section class="ftco-section ftco-no-pt ftco-no-pb">
+	<div class="container">
+		<div class="row no-gutters ftco-services">
+			{% for item in "123" %}
+			<div class="col-lg-4 text-center d-flex align-self-stretch ftco-animate">
+				<div class="media block-6 services p-4 py-md-5">
+					<div class="icon mb-4">
+						<span class="flaticon-bag"></span>
+					</div>
+					<div class="media-body">
+						<h3 class="heading">Quality Service</h3>
+						<p>Far far away, behind the word mountains.</p>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="ftco-section bg-light">
+	<div class="container">
+
+		<div class="row justify-content-center mb-4">
+			<div class="col-md-12 text-center">
+				<h2>New Arrivals</h2>
+				<p>Explore our latest collection</p>
+			</div>
+		</div>
+
+		<div class="row">
+			{% for product in products %}
+			<div class="col-sm-12 col-md-6 col-lg-3 ftco-animate d-flex">
+				<div class="product d-flex flex-column">
+					<a href="{% url 'product-single' pk=product.pk %}" class="img-prod">
+						<img class="img-fluid" src="{{ product.product_image.url }}" style="width: 100%;height: 300px;"
+							alt="">
+						<div class="overlay"></div>
+					</a>
+					<div class="text py-3 px-3">
+						<h3>{{ product.product_name }}</h3>
+						<p class="price">₹{{ product.product_price }}</p>
+						<p class="bottom-area d-flex">
+							<a href="{% url 'seller-product-details' pk=product.pk %}"
+								class="buy-now text-center py-2 px-4">
+								View Details
+								<span>
+									<i class="ion-ios-arrow-forward ml-1"></i>
+								</span>
+							</a>
+						</p>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+
+	</div>
+</section>
+
+<!-- GALLERY -->
+<section class="ftco-gallery">
+	<div class="container text-center mb-4">
+		<h2>Follow Us On Instagram</h2>
+		<p>Stay connected with us</p>
+	</div>
+
+	<div class="container-fluid px-0">
+		<div class="row no-gutters">
+			{% for i in "123456" %}
+			<div class="col-md-4 col-lg-2 ftco-animate">
+				<a href="{% static 'images/gallery-'|add:i|add:'.jpg' %}"
+					class="gallery image-popup img d-flex align-items-center"
+					style="background-image: url({% static 'images/gallery-'|add:i|add:'.jpg' %});">
+					<span class="icon-instagram"></span>
+				</a>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+{% endblock %}

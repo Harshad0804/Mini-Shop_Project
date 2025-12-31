@@ -1,0 +1,121 @@
+{% extends "seller-header.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  .signup-cta {
+    display: inline-block;
+    background: linear-gradient(90deg,#28a745,#20c997);
+    color: #fff;
+    padding: 14px 40px;
+    border-radius: 30px;
+    border: 0;
+    font-weight: 700;
+    letter-spacing: .5px;
+    box-shadow: 0 8px 20px rgba(32,201,151,.18);
+    text-transform: uppercase;
+    transition: all .2s ease;
+    width: 100%;
+  }
+  .signup-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(32,201,151,.22);
+  }
+</style>
+
+<!-- Hero Section -->
+<div class="hero-wrap hero-bread"
+     style="background-image: url('{% static "images/bg_6.jpg" %}');">
+  <div class="container">
+    <div class="row align-items-center justify-content-center">
+      <div class="col-md-9 text-center">
+        <p class="breadcrumbs">
+          <span class="mr-2"><a href="/">Home</a></span>
+          <span>Add Product</span>
+        </p>
+        <h1 class="mb-0 bread">Add Product</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Product Section -->
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <!-- Message -->
+        {% if msg %}
+        <div class="alert alert-info text-center mb-4">
+          {{ msg }}
+        </div>
+        {% endif %}
+
+        <!-- Product Form -->
+        <form action="{% url 'add-product' %}" method="POST"
+              enctype="multipart/form-data"
+              class="bg-white p-5 shadow rounded">
+
+          {% csrf_token %}
+
+          <!-- Category -->
+          <div class="form-group">
+            <select class="form-control" name="product_category" required>
+              <option value="">--- Select Product Category ---</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Kids">Kids</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Clothing">Clothing</option>
+            </select>
+          </div>
+
+          <!-- Image -->
+          <div class="form-group">
+            <input type="file" class="form-control"
+                   name="product_image" required>
+          </div>
+
+          <!-- Name & Price -->
+          <div class="form-row">
+            <div class="col-md-6 mb-3">
+              <input type="text" class="form-control"
+                     name="product_name"
+                     placeholder="Product Name"
+                     required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <input type="number" class="form-control"
+                     name="product_price"
+                     placeholder="Product Price"
+                     min="0"
+                     step="0.01"
+                     required>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <textarea class="form-control"
+                      name="product_desc"
+                      rows="5"
+                      placeholder="Product Description"
+                      required></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-group mt-4">
+            <button type="submit" class="signup-cta">
+              Add Product
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

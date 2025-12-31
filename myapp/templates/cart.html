@@ -1,0 +1,176 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Stripe -->
+<script src="https://js.stripe.com/v3/"></script>
+
+<!-- PAGE HEADER -->
+<div class="hero-wrap hero-bread" style="background-image: url('{% static "images/bg_6.jpg" %}');">
+  <div class="container">
+    <div class="row no-gutters slider-text align-items-center justify-content-center">
+      <div class="col-md-9 text-center">
+        <p class="breadcrumbs">
+          <span class="mr-2"><a href="{% url 'index' %}">Home</a></span>
+          <span>Cart</span>
+        </p>
+        <h1 class="mb-0 bread">My Cart</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<section class="ftco-section ftco-cart">
+  <div class="container">
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="cart-list">
+          <table class="table">
+            <thead class="thead-primary">
+              <tr class="text-center">
+                <th>&nbsp;</th>
+                <th>&nbsp;</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+
+            <tbody>
+            {% if carts %}
+              {% for i in carts %}
+              <tr class="text-center">
+
+                <!-- REMOVE -->
+                <td class="product-remove">
+                  <a href="{% url 'remove-from-cart' pk=i.product.pk %}">
+                    <span class="ion-ios-close"></span>
+                  </a>
+                </td>
+
+                <!-- IMAGE -->
+                <td class="image-prod">
+                  <div class="img"
+                       style="background-image:url({{ i.product.product_image.url }});width:80px;height:80px;border-radius:50%;">
+                  </div>
+                </td>
+
+                <!-- NAME -->
+                <td class="product-name">
+                  <h3>{{ i.product.product_name }}</h3>
+                </td>
+
+                <!-- PRICE -->
+                <td class="price">₹{{ i.product.product_price }}</td>
+
+                <!-- QUANTITY -->
+                <td class="quantity">
+                  <form method="post" action="{% url 'change-qty' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="cid" value="{{ i.pk }}">
+                    <input type="number"
+                           name="product_qty"
+                           value="{{ i.quantity }}"
+                           min="1"
+                           max="10"
+                           class="form-control text-center"
+                           onchange="this.form.submit();">
+                  </form>
+                </td>
+
+                <!-- ITEM TOTAL -->
+                <td class="total">₹{{ i.total_price }}</td>
+
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="6" class="text-center text-danger">
+                  Your cart is empty
+                </td>
+              </tr>
+            {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART TOTAL -->
+    <div class="row justify-content-end">
+      <div class="col-lg-5 mt-5 cart-wrap">
+        <div class="cart-total mb-3">
+          <h3>Cart Totals</h3>
+
+          <p class="d-flex">
+            <span>Subtotal</span>
+            <span>₹{{ net_price }}</span>
+          </p>
+
+          <p class="d-flex">
+            <span>Delivery</span>
+            <span>₹0.00</span>
+          </p>
+
+          <hr>
+
+          <p class="d-flex total-price">
+            <span>Total</span>
+            <span>₹{{ net_price }}</span>
+          </p>
+        </div>
+
+        <!-- STRIPE CHECKOUT -->
+        <p class="text-center">
+		  <input type="hidden" id="net_price" name="amount" value="{{net_price}}">
+          <button class="btn btn-primary py-3 px-4" id="checkout-button">
+            Proceed to Checkout
+          </button>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STRIPE SCRIPT -->
+<script type="text/javascript">
+
+var stripe = Stripe('pk_test_51SevwZEIr2V3Uuh3CMaqVZgTiHtfIS0uYAwTe76nQwrAsHlDbvhH7m9LrzYK0hna8sK2ewl70YgIufVsT1g0LXO10054RwSq9R');
+var checkoutButton = document.getElementById('checkout-button');
+
+checkoutButton.addEventListener('click', function() { 
+ fetch('/create-checkout-session/', {
+ method: 'POST',
+    headers:{
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest', //Necessary to work with request.is_ajax()
+
+    },
+    body: JSON.stringify({'post_data':'{{net_price}}'})
+ })
+ .then(function(response) {
+ return response.json();
+ })
+ .then(function(session) {
+ return stripe.redirectToCheckout({ sessionId: session.id });
+ })
+ .then(function(result) {
+ // If `redirectToCheckout` fails due to a browser or network
+ // error, you should display the localized error message to your
+ // customer using `error.message`.
+ if (result.error) {
+ alert(result.error.message);
+ }
+ })
+ .catch(function(error) {
+ console.error('Error:', error);
+ });
+ });
+ </script>
+
+{% endblock %}

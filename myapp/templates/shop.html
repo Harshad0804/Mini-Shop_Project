@@ -1,0 +1,174 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="hero-wrap hero-bread" style="background-image: url('{% static 'images/bg_6.jpg' %}');">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-md-9 text-center">
+                <p class="breadcrumbs">
+                    <span class="mr-2"><a href="{% url 'index' %}">Home</a></span>
+                    <span>Shop</span>
+                </p>
+                <h1 class="mb-0 bread">Shop</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row">
+
+            <!-- PRODUCTS -->
+            <div class="col-md-8 col-lg-10 order-md-last">
+                <div class="row">
+
+                    {% for product in products %}
+                    <div class="col-sm-12 col-md-6 col-lg-4 ftco-animate d-flex">
+                        <div class="product d-flex flex-column w-100">
+
+                            <!-- PRODUCT IMAGE -->
+                            <a href="{% url 'product-single' pk=product.pk %}" class="img-prod">
+                                {% if product.product_image %}
+                                <img src="{{ product.product_image.url }}" class="img-fluid"
+                                    alt="{{ product.product_name }}"
+                                    style="height:280px; width: 100%; object-fit:cover;">
+                                {% else %}
+                                <img src="{% static 'images/default-product.png' %}" class="img-fluid"
+                                    style="height:280px; width: 100%; object-fit:cover;">
+                                {% endif %}
+                                <div class="overlay"></div>
+                            </a>
+
+                            <!-- PRODUCT DETAILS -->
+                            <div class="text py-3 pb-4 px-3 text-center">
+                                <h3>
+                                    <a href="#">{{ product.product_name }}</a>
+                                </h3>
+
+                                <div class="pricing mb-3">
+                                    <p class="price mb-0">
+                                        <span>₹ {{ product.product_price }}/-</span>
+                                    </p>
+                                </div>
+                                <p class="bottom-area d-flex justify-content-center">
+                                    <a href="{% url 'product-single' pk=product.pk %}"
+                                        class="buy-now text-center py-2 px-4">
+                                        View Details
+                                        <span>
+                                            <i class="ion-ios-arrow-forward ml-1"></i>
+                                        </span>
+                                    </a>
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center">
+                        <h4>No products available</h4>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="col-md-4 col-lg-2">
+                <div class="sidebar">
+
+                    <div class="sidebar-box-2">
+                        <h2 class="heading">Categories</h2>
+
+                        <div class="panel-group">
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a href="{% url 'shop' %}">All</a>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a href="{% url 'men' %}">Men</a>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a href="{% url 'women' %}">Women</a>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a href="{% url 'women' %}">Women</a>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a href="{% url 'kids' %}">Kids</a>
+                                    </h4>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <h4 class="panel-title">
+                                        <a href="{% url 'clothing' %}">Clothing</a>
+                                    </h4>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INSTAGRAM GALLERY -->
+<section class="ftco-gallery">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 heading-section text-center mb-4">
+                <h2 class="mb-4">Follow Us On Instagram</h2>
+                <p>Stay updated with our latest fashion and footwear collections.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-0">
+        <div class="row no-gutters">
+            {% for i in "123456" %}
+            <div class="col-md-4 col-lg-2 ftco-animate">
+                <a href="{% static 'images/gallery-'|add:i|add:'.jpg' %}"
+                    class="gallery image-popup img d-flex align-items-center"
+                    style="background-image: url({% static 'images/gallery-'|add:i|add:'.jpg' %});">
+                    <div class="icon mb-4 d-flex align-items-center justify-content-center">
+                        <span class="icon-instagram"></span>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

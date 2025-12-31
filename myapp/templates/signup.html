@@ -1,0 +1,123 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  .signup-cta {
+    display: inline-block;
+    background: linear-gradient(90deg,#28a745,#20c997);
+    color: #fff;
+    padding: 14px 40px;
+    border-radius: 30px;
+    border: 0;
+    font-weight: 700;
+    letter-spacing: .5px;
+    box-shadow: 0 8px 20px rgba(32,201,151,.18);
+    text-transform: uppercase;
+    transition: all .2s ease;
+    width: 100%;
+  }
+  .signup-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(32,201,151,.22);
+  }
+</style>
+
+<div class="hero-wrap hero-bread"
+     style="background-image: url('{% static "images/bg_6.jpg" %}');">
+  <div class="container">
+    <div class="row align-items-center justify-content-center">
+      <div class="col-md-9 text-center">
+        <p class="breadcrumbs">
+          <span class="mr-2"><a href="/">Home</a></span>
+          <span>Sign Up</span>
+        </p>
+        <h1 class="mb-0 bread">Create Account</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+
+        <!-- Message Section -->
+        {% if msg %}
+        <div class="alert alert-info text-center mb-4">
+          {{ msg }}
+        </div>
+        {% endif %}
+
+        <!-- Signup Form -->
+        <form action="{% url 'signup' %}" method="POST"
+              enctype="multipart/form-data"
+              class="bg-white p-5 shadow rounded">
+
+          {% csrf_token %}
+
+          <div class="form-group">
+            <select class="form-control" name="usertype" required>
+              <option value="">--- Select User Type ---</option>
+              <option value="buyer">Buyer</option>
+              <option value="seller">Seller</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <input type="file" class="form-control"
+                   name="profile_picture">
+          </div>
+
+          <div class="form-row">
+            <div class="col">
+              <input type="text" class="form-control"
+                     name="fname" placeholder="First Name" required>
+            </div>
+            <div class="col">
+              <input type="text" class="form-control"
+                     name="lname" placeholder="Last Name" required>
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <input type="email" class="form-control"
+                   name="email" placeholder="Email Address" required>
+          </div>
+
+          <div class="form-group">
+            <input type="number" class="form-control"
+                   name="mobile" placeholder="Mobile Number" required>
+          </div>
+
+          <div class="form-group">
+            <textarea class="form-control"
+                      name="address" rows="4"
+                      placeholder="Address" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="col">
+              <input type="password" class="form-control"
+                     name="password" placeholder="Password" required>
+            </div>
+            <div class="col">
+              <input type="password" class="form-control"
+                     name="cpassword" placeholder="Confirm Password" required>
+            </div>
+          </div>
+
+          <div class="form-group mt-4 text-center">
+            <button type="submit" class="signup-cta">
+              Sign Up
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

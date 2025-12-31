@@ -1,0 +1,44 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- CANCEL SECTION -->
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+
+        <!-- ICON -->
+        <div class="mb-4">
+          <span class="ion-ios-close-circle"
+                style="font-size:80px;color:#dc3545;"></span>
+        </div>
+
+        <!-- MESSAGE -->
+        <h2 class="mb-3 text-danger">Checkout Canceled</h2>
+
+        <p class="lead">
+          It looks like you didn’t complete the payment.
+        </p>
+
+        <p class="text-muted">
+          No worries! Your cart is still saved.
+          You can continue shopping and come back anytime to complete your order.
+        </p>
+
+        <!-- ACTION BUTTONS -->
+        <div class="mt-4">
+          <a href="{% url 'cart' %}" class="btn btn-primary px-4 py-2 mr-2">
+            Back to Cart
+          </a>
+          <a href="{% url 'shop' %}" class="btn btn-outline-secondary px-4 py-2">
+            Continue Shopping
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

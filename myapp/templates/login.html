@@ -1,0 +1,80 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+  .btn-primary:hover{
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+  }
+</style>
+
+
+<div class="hero-wrap hero-bread"
+     style="background-image: url('{% static "images/bg_6.jpg" %}');">
+  <div class="container">
+    <div class="row no-gutters align-items-center justify-content-center">
+      <div class="col-md-9 text-center">
+        <p class="breadcrumbs">
+          <span class="mr-2"><a href="/">Home</a></span>
+          <span>Login</span>
+        </p>
+        <h1 class="mb-0 bread">Welcome Back</h1>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        {% if msg %}
+        <div class="alert alert-info text-center mb-4">
+          {{ msg }}
+        </div>
+        {% endif %}
+
+        <form action="{% url 'login' %}" method="post"
+              class="bg-white p-5 shadow-lg rounded">
+
+          {% csrf_token %}
+
+          <h4 class="text-center mb-4 font-weight-bold">
+            Login to Your Account
+          </h4>
+
+          <div class="form-group">
+            <input type="email" name="email"
+                   class="form-control form-control-lg"
+                   placeholder="Email address"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <input type="password" name="password"
+                   class="form-control form-control-lg"
+                   placeholder="Password"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <input type="submit"
+                   value="Login"
+                   class="btn btn-primary btn-lg w-100">
+          </div>
+
+          <div class="text-center">
+            <a href="{% url 'forgot-password' %}" class="text-primary">
+              Forgot Password?
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

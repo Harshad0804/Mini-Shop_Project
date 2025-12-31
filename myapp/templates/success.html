@@ -1,0 +1,43 @@
+{% extends "header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- SUCCESS SECTION -->
+<section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+
+        <!-- ICON -->
+        <div class="mb-4">
+          <span class="ion-ios-checkmark-circle"
+                style="font-size:80px;color:#28a745;"></span>
+        </div>
+
+        <!-- MESSAGE -->
+        <h2 class="mb-3 text-success">Payment Successful</h2>
+        <p class="lead">
+          Thank you for your purchase! Your order has been placed successfully.
+        </p>
+
+        <p class="text-muted">
+          A confirmation email will be sent to you shortly.
+          If you have any questions, feel free to contact us.
+        </p>
+
+        <!-- ACTION BUTTONS -->
+        <div class="mt-4">
+          <a href="{% url 'shop' %}" class="btn btn-primary px-4 py-2 mr-2">
+            Continue Shopping
+          </a>
+          <a href="{% url 'myorder' %}" class="btn btn-outline-secondary px-4 py-2">
+            View My Orders
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
